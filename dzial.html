@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Fajna Strona z Humorem!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 15px dotted #ffd166;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+
+        header h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeInDown 1s ease, colorChange 5s infinite alternate;
+            text-shadow: 3px 3px 0 #ffd166, 6px 6px 0 rgba(0,0,0,0.1);
+        }
+
+        @keyframes colorChange {
+            0% { color: #ffffff; }
+            25% { color: #ffd166; }
+            50% { color: #ff9a9e; }
+            75% { color: #a1c4fd; }
+            100% { color: #ffffff; }
+        }
+
+        header p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: fadeInUp 1s ease;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffd166;
+            color: #333;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            animation: pulse 2s infinite, wiggle 4s infinite;
+            box-shadow: 0 10px 0 #ff9a3c;
+            border: 3px dashed #ff9a3c;
+        }
+
+        .btn:hover {
+            background-color: #ff9a3c;
+            transform: translateY(-5px) rotate(3deg);
+            box-shadow: 0 15px 0 #ff6b6b;
+            animation: none;
+        }
+
+        @keyframes wiggle {
+            0%, 7% { transform: rotate(0); }
+            2% { transform: rotate(-3deg); }
+            4% { transform: rotate(3deg); }
+            6% { transform: rotate(0); }
+        }
+
+        .about {
+            padding: 100px 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: "😂 🤣 😄 😁 😆";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            font-size: 2rem;
+            text-align: center;
+            opacity: 0.2;
+            animation: moveEmojis 20s linear infinite;
+        }
+
+        @keyframes moveEmojis {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 3rem;
+            color: #333;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 8px;
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #a1c4fd);
+            margin: 15px auto;
+            border-radius: 4px;
+            animation: widthPulse 2s infinite;
+        }
+
+        @keyframes widthPulse {
+            0% { width: 150px; }
+            50% { width: 200px; }
+            100% { width: 150px; }
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            font-size: 1.2rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+            border: 10px solid #ffd166;
+            animation: imageTilt 5s infinite alternate;
+        }
+
+        @keyframes imageTilt {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(2deg); }
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05) rotate(5deg);
+            animation: none;
+        }
+
+        .services {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            position: relative;
+        }
+
+        .services::after {
+            content: "💻 🚀 🛒 📱 🎨";
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            font-size: 2rem;
+            text-align: center;
+            opacity: 0.3;
+            animation: moveEmojisReverse 15s linear infinite;
+        }
+
+        @keyframes moveEmojisReverse {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            text-align: center;
+            border: 5px dashed #ff6b6b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd166, #a1c4fd);
+            z-index: -1;
+            border-radius: 25px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-style: solid;
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+        }
+
+        .team {
+            padding: 100px 0;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 5px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffd166, #a1c4fd);
+            z-index: -1;
+            margin: -5px;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .team-member:hover::before {
+            opacity: 1;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd166);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            border: 5px solid #ffd166;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: "📞 📧 📱 💬 📝";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            font-size: 2.5rem;
+            text-align: center;
+            opacity: 0.2;
+            animation: moveEmojis 25s linear infinite;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            border: 8px dotted #ffd166;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #ffd166;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-control:focus {
+            border-color: #ff6b6b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3);
+            transform: scale(1.02);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 0 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: #ffd166;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #ff6b6b;
+            border-radius: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 10px;
+            text-align: center;
+            line-height: 50px;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: #ff6b6b;
+            transform: translateY(-10px) rotate(15deg);
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 209, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 209, 102, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text, .about-image {
+                width: 100%;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #ff6b6b;
+            opacity: 0.7;
+            animation: confettiFall 5s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .emoji-rain {
+            position: fixed;
+            font-size: 1.5rem;
+            animation: emojiFall 8s linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes emojiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .fun-fact {
+            background: #ffd166;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px dashed #ff6b6b;
+            text-align: center;
+            font-weight: bold;
+            animation: colorChange 5s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="floating">WITAJ NA NAJFAJNIEJSZEJ STRONIE! 🎉</h1>
+            <p>Gwarantujemy uśmiech na twarzy i oczy pełne zachwytu! 😄</p>
+            <a href="#contact" class="btn">Kliknij tu po dawkę humoru! 🤪</a>
+        </div>
+    </header>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">O nas - trochę poważnie, ale nie za bardzo! 😜</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Jesteśmy zespołem szalonych kreatywnych umysłów, które uwielbiają tworzyć strony tak fajne, że aż chce się śmiać! 🚀</p>
+                    <p>Nasza filozofia? "Życie jest zbyt poważne, żeby robić poważne strony internetowe!" 🤣</p>
+                    <p>Każdy projekt traktujemy jak przygodę - pełną kolorów, animacji i oczywiście DOBREGO HUMORU! 🎨</p>
+                    <p>Uwaga: Podczas przeglądania naszej strony mogą wystąpić niekontrolowane wybuchy śmiechu! 😂</p>
+                    
+                    <div class="fun-fact">
+                        <p>💡 Ciekawostka: Ta strona zawiera ponad 50 animacji i efektów specjalnych! ✨</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div style="width: 100%; height: 300px; background: linear-gradient(135deg, #ff6b6b 0%, #ffd166 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 20px;">
+                        To my! <br> Zespół Super Fajnych Ludzi! 👨‍💻👩‍💻
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Co robimy? Prawie WSZYSTKO! ✨</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">💻</span>
+                    <h3>Projektowanie Stron</h3>
+                    <p>Tworzymy strony tak piękne, że aż chce się płakać (ze szczęścia oczywiście! 😭)</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🚀</span>
+                    <h3>Optymalizacja SEO</h3>
+                    <p>Twoja strona będzie tak wysoko w Google, że prawie dotknie chmur! ☁️</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🛒</span>
+                    <h3>Sklepy Internetowe</h3>
+                    <p>Twój sklep będzie tak fajny, że klienci będą kupować z uśmiechem! 😊</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🤪</span>
+                    <h3>Dodawanie Humoru</h3>
+                    <p>Na życzenie dodajemy do stron porcję dobrego humoru! ZOBACZYSZ ŻE DZIAŁA! 😎</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="container">
+            <h2 class="section-title">Poznaj nasz ZESPÓŁ GWIAZD! 🌟</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">👨‍💻</div>
+                    <h3>Jan "Żartowniś" Kowalski</h3>
+                    <p>Główny programista i mistrz żartów</p>
+                    <p><em>"Kod bez humoru to jak kawa bez cukru!"</em></p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">👩‍🎨</div>
+                    <h3>Anna "Kolorowa" Nowak</h3>
+                    <p>Designerka z pasją do jaskrawych kolorów</p>
+                    <p><em>"Różowy to nowy czarny!"</em></p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">🧙‍♂️</div>
+                    <h3>Piotr "Czarodziej" Wiśniewski</h3>
+                    <p>Specjalista od animacji i magii CSS</p>
+                    <p><em>"Abrakadabra! Twoja strona ożywa!"</em></p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">🐱</div>
+                    <h3>Kotek Biurowy</h3>
+                    <p>Oficjalny tester klawiatur i mistrz drzemek</p>
+                    <p><em>"Mrrr... (tłum. 'Twój kod jest purr-fect!')"</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Napisz do nas! Odpowiemy z uśmiechem! 😊</h2>
+            <div class="contact-form">
+                <form id="funForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Twoje imię (najlepiej śmieszne!)</label>
+                        <input type="text" id="name" class="form-control" placeholder="Np. Wesołek, Śmieszek, Żartowniś...">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Twój email (nie wyślemy spamu, obiecujemy!)</label>
+                        <input type="email" id="email" class="form-control" placeholder="twoj@super.email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> Twoja wiadomość (im zabawniejsza, tym lepsza!)</label>
+                        <textarea id="message" class="form-control" placeholder="Opisz swój projekt, pomysł lub po prostu napisz coś śmiesznego..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Wyślij i rozśmiesz nas! 😂</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Super Fajna Strona</h3>
+                    <p>Tworzymy strony, które wywołują uśmiech i zachwyt! 😍</p>
+                    <p><em>"Humor to podstawa!"</em> - Nasze motto</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontakt</h3>
+                    <p><i class="fas fa-envelope"></i> Email: humor@superstrona.pl</p>
+                    <p><i class="fas fa-phone"></i> Telefon: +48 800-HUMOR</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Adres: Ul. Wesoła 123, 00-001 Warszawa</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Obserwuj nas</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Super Fajna Strona. Wszelkie prawa zastrzeżone, ale humor jest darmowy! 😄</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function createConfetti() {
+                const colors = ['#ff6b6b', '#ffd166', '#a1c4fd', '#ff9a9e', '#06d6a0'];
+                const confettiCount = 100;
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+            
+            function createEmojiRain() {
+                const emojis = ['😂', '🤣', '😍', '😎', '🤩', '😜', '🤪', '🎉', '✨', '💫'];
+                const emojiCount = 30;
+                
+                for (let i = 0; i < emojiCount; i++) {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-rain';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    emoji.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    emoji.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    document.body.appendChild(emoji);
+                    
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 8000);
+                }
+            }
+            
+            setTimeout(createConfetti, 1000);
+            setTimeout(createEmojiRain, 2000);
+            
+            document.querySelector('.btn').addEventListener('click', function() {
+                createConfetti();
+                createEmojiRain();
+            });
+            
+            document.getElementById('funForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('DZIĘKUJEMY! Twoja wiadomość została wysłana! Odezwiemy się z uśmiechem! 😄');
+                createConfetti();
+                createEmojiRain();
+                
+                // Reset form
+                document.getElementById('funForm').reset();
+            });
+            
+            // Dodanie efektu po najechaniu na karty usług
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.05)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
